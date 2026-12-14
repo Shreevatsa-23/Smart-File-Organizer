@@ -1,0 +1,48 @@
+import os
+import shutil
+
+FILE_TYPES = {
+    "Images": [".jpg", ".png"],
+    "Documents": [".pdf", ".txt"],
+    "Music": [".mp3"],
+    "Videos": [".mp4"]
+}
+
+def organize_files(folder_path):
+
+    for file in os.listdir(folder_path):
+
+        file_path = os.path.join(folder_path, file)
+
+        if os.path.isfile(file_path):
+
+            extension = os.path.splitext(file)[1].lower()
+
+            moved = False
+
+            for folder_name, extensions in FILE_TYPES.items():
+
+                if extension in extensions:
+
+                    destination_folder = os.path.join(folder_path, folder_name)
+
+                    os.makedirs(destination_folder, exist_ok=True)
+
+                    shutil.move(file_path,
+                                os.path.join(destination_folder, file))
+
+                    print(file, "moved to", folder_name)
+
+                    moved = True
+                    break
+
+            if not moved:
+
+                other_folder = os.path.join(folder_path, "Others")
+
+                os.makedirs(other_folder, exist_ok=True)
+
+                shutil.move(file_path,
+                            os.path.join(other_folder, file))
+
+                print(file, "moved to Others")
